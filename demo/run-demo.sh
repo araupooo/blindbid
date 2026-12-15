@@ -15,7 +15,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REALM_PATH="gno.land/r/beelzebub/blindbid"
+REALM_PATH="gno.land/r/g1gqgykqww9unlvjl4j2tgjjpz4y9jw7h5d3uj8h/blindbid"
 RPC="127.0.0.1:26657"
 CHAIN_ID="dev"
 export GNOROOT="${GNOROOT:-$HOME/workspace/gnome/gno-src}"

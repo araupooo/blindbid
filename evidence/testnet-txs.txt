@@ -1,0 +1,29 @@
+BlindBid — Onyx testnet deployment evidence
+Date: 2026-12-16 (WIB), chain onyx-1, RPC https://rpc.onyx.testnets.gno.land:443
+
+Realm path: gno.land/r/g1gqgykqww9unlvjl4j2tgjjpz4y9jw7h5d3uj8h/blindbid
+Render URL: https://onyx.testnets.gno.land/r/g1gqgykqww9unlvjl4j2tgjjpz4y9jw7h5d3uj8h/blindbid
+Deployer:   g1gqgykqww9unlvjl4j2tgjjpz4y9jw7h5d3uj8h
+
+Namespace note: gno.land/r/beelzebub/blindbid was rejected on-chain
+("not authorized to deploy packages to namespace `beelzebub`" — username
+registration required), so the realm lives under the deployer-address
+namespace. The local-chain demo trace in evidence/demo-output.txt still
+shows the beelzebub path; that trace is unedited and predates this deploy.
+gnomod.toml, tests and demo script now carry the address-namespace path.
+
+Transactions (hashes hex; base64 as printed by gnokey):
+1. Faucet funding, 100 GNOT to deployer, block 1882145
+   26DD8EA017B4D718DF2D698AD56E3DFF18DABD2B062DD811EE77CD8C602742D8
+2. addpkg deploy of the realm, height 1882169, gas used 39908315
+   BB2A73DDE1BEC45872420A3F405A6D6EFE0D27C29C4EBEFFBA6695F364BFDD5A
+   (base64 uypz3eG+xFhyQgo/QFptbv4NJ8KcTr7/umaV82S/3Vo=)
+3. CreateAuction seed — auction #1 "Vintage synth", reserve 100ugnot,
+   deposit 1000ugnot, 3600s commit + 3600s reveal, height 1882183,
+   gas used 4328817, storage fee 389900ugnot
+   2BC01D068DE690F745032542E57119F7187ED601D17C3A2EDB889791282C2D93
+   (base64 K8AdBo3mkPdFAyVC5XEZ9xh+1gHRfDou24iXkSgsLZM=)
+
+Verification: vm/qrender of the realm and of auction :1 returned the
+BlindBid index and "#1 Vintage synth" after the RPC node caught up;
+the gnoweb render URL above returned HTTP 200 with the same content.

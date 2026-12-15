@@ -11,7 +11,7 @@ import (
 	"gno.land/p/nt/uassert/v0"
 )
 
-const pkgPath = "gno.land/r/beelzebub/blindbid"
+const pkgPath = "gno.land/r/g1gqgykqww9unlvjl4j2tgjjpz4y9jw7h5d3uj8h/blindbid"
 
 func resetState() {
 	auctions = avl.Tree{}
