@@ -1,0 +1,159 @@
+$ bash demo/run-demo.sh
+== BlindBid demo 2026-12-15T16:43:28Z ==
+realm: gno.land/r/beelzebub/blindbid (local gnodev chain, chain-id dev)
+seller=g1hqyu6nngn5fquqyjspevnh3aqzm9rgel8rez2q
+alice =g1yk39yzd305gl6a0znd5u0cv8pmxrgtlfh37tml
+bob   =g12z8p7mh8zl3xeq4a0xm0v7gqtr6vgddkav36sk
+carol =g1syxeyrqg3yxeyd9j3mrutu3a5wuns7yctzu4g3
+-- gnodev up (pid 16849), waiting for realm to answer render...
+-- realm live at gno.land/r/beelzebub/blindbid
+
+-- seller creates auction (reserve 100, deposit/max bid 1000, 65s commit, 65s reveal)
++ gnokey maketx call seller CreateAuction -args Vintage synth -args One careful owner, serviced 2026. -args 100 -args 1000 -args 65 -args 65
+OK!
+GAS WANTED: 20000000
+GAS USED:   4298455
+HEIGHT:     3
+EVENTS:     [{"bytes_delta":3740,"fee_delta":{"denom":"ugnot","amount":374000},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    KFZQsLAfu1cTOv09qmCiY1xVaGACszLfS3A0iE4AZZM=
+
+-- sealed commits: alice 800, bob 500, carol 300 (amounts hidden on-chain)
++ gnokey maketx call alice CommitBid -args 1 -args 935a7a0ae73112ff44544ac441ddde1eeb1cc230fc324fb60ba856d7fda2ca94 -send 1000ugnot
+OK!
+GAS WANTED: 20000000
+GAS USED:   5368481
+HEIGHT:     5
+EVENTS:     [{"from":"g1yk39yzd305gl6a0znd5u0cv8pmxrgtlfh37tml","to":"g13g70qu7yj4u6tax44mnkuxxkxfn9ll3cas3r00","coins":[{"denom":"ugnot","amount":1000}]},{"bytes_delta":1467,"fee_delta":{"denom":"ugnot","amount":146700},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    XxKBXF7SCfr/DqdN8A7sOpxkDJj5mdtKX9CAxOx6jU8=
++ gnokey maketx call bob CommitBid -args 1 -args 6e9bac0c8ba3dc3692e195ff99d5f01bd1f5cff18b129a29485ab5810f0c28b0 -send 1000ugnot
+OK!
+GAS WANTED: 20000000
+GAS USED:   5326646
+HEIGHT:     7
+EVENTS:     [{"from":"g12z8p7mh8zl3xeq4a0xm0v7gqtr6vgddkav36sk","to":"g13g70qu7yj4u6tax44mnkuxxkxfn9ll3cas3r00","coins":[{"denom":"ugnot","amount":1000}]},{"bytes_delta":1142,"fee_delta":{"denom":"ugnot","amount":114200},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    825ZhQf+Wpve82R2M300CwJMBDop4urQNR0pNY0MZ6A=
++ gnokey maketx call carol CommitBid -args 1 -args 6e6683162832e92d5eff24a2c65e28029f79ab28dc7d49d4aa11a8ccdbe9b022 -send 1000ugnot
+OK!
+GAS WANTED: 20000000
+GAS USED:   5559850
+HEIGHT:     9
+EVENTS:     [{"from":"g1syxeyrqg3yxeyd9j3mrutu3a5wuns7yctzu4g3","to":"g13g70qu7yj4u6tax44mnkuxxkxfn9ll3cas3r00","coins":[{"denom":"ugnot","amount":1000}]},{"bytes_delta":1142,"fee_delta":{"denom":"ugnot","amount":114200},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    qBTq7HR+yPC/RupDslaWbDlSJ2OLe0NTPRegXsACbAM=
+
+-- render during commit phase (bid amounts must NOT appear)
++ gnokey query vm/qrender --data "gno.land/r/beelzebub/blindbid:1"
+height: 0
+data: # #1 Vintage synth
+
+One careful owner, serviced 2026.
+
+- phase: **commit**
+- seller: `g1hqyu6nngn5fquqyjspevnh3aqzm9rgel8rez2q`
+- reserve: 100ugnot
+- deposit / max bid: 1000ugnot
+- commit until: 2026-12-15T16:44:39Z
+- reveal until: 2026-12-15T16:45:44Z
+- bids committed: 3
+
+## Bids
+
+- `g1yk39yzd305gl6a0znd5u0cv8pmxrgtlfh37tml` committed `935a7a0ae73112ff…`
+- `g12z8p7mh8zl3xeq4a0xm0v7gqtr6vgddkav36sk` committed `6e9bac0c8ba3dc36…`
+- `g1syxeyrqg3yxeyd9j3mrutu3a5wuns7yctzu4g3` committed `6e6683162832e92d…`
+
+[All auctions](:)
+
+
+-- waiting for commit window to close (65s)...
+
+-- reveals: alice 800, bob 500, carol 300
++ gnokey maketx call alice RevealBid -args 1 -args 800 -args alice-salt
+OK!
+GAS WANTED: 20000000
+GAS USED:   4877188
+HEIGHT:     74
+EVENTS:     [{"bytes_delta":10,"fee_delta":{"denom":"ugnot","amount":1000},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    Qwt9GP9Jjx4+XaCAHkE2rMtVfIwJNiz667IeJXvJezU=
++ gnokey maketx call bob RevealBid -args 1 -args 500 -args bob-salt
+OK!
+GAS WANTED: 20000000
+GAS USED:   5015300
+HEIGHT:     76
+EVENTS:     [{"bytes_delta":5,"fee_delta":{"denom":"ugnot","amount":500},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    OpXKAadkNui3kPhORt6EvQrgltvFNNcmG2++c2mKxGs=
++ gnokey maketx call carol RevealBid -args 1 -args 300 -args carol-salt
+OK!
+GAS WANTED: 20000000
+GAS USED:   5336691
+HEIGHT:     78
+EVENTS:     [{"bytes_delta":15,"fee_delta":{"denom":"ugnot","amount":1500},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    GbvAyS7YMTaEdX53AiG4E/lc8xlakzt7nNPS9VSy6Tw=
+
+-- waiting for reveal window to close (65s)...
+
+-- settle (anyone may call; carol does)
++ gnokey maketx call carol Settle -args 1
+OK!
+GAS WANTED: 20000000
+GAS USED:   5138858
+HEIGHT:     143
+EVENTS:     [{"bytes_delta":4138,"fee_delta":{"denom":"ugnot","amount":413800},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    AERHr+KFakN4c5LXFctNA0UPeS3LnyEqTNYxO5poIUc=
+
+-- render after settle: winner alice, price 500 (second price, not her 800)
++ gnokey query vm/qrender --data "gno.land/r/beelzebub/blindbid:1"
+height: 0
+data: # #1 Vintage synth
+
+One careful owner, serviced 2026.
+
+- phase: **settled**
+- seller: `g1hqyu6nngn5fquqyjspevnh3aqzm9rgel8rez2q`
+- reserve: 100ugnot
+- deposit / max bid: 1000ugnot
+- commit until: 2026-12-15T16:44:39Z
+- reveal until: 2026-12-15T16:45:44Z
+- bids committed: 3
+- winner: `g1yk39yzd305gl6a0znd5u0cv8pmxrgtlfh37tml`
+- price paid (second price): 500ugnot
+
+## Bids
+
+- `g1yk39yzd305gl6a0znd5u0cv8pmxrgtlfh37tml` revealed 800ugnot
+- `g12z8p7mh8zl3xeq4a0xm0v7gqtr6vgddkav36sk` revealed 500ugnot
+- `g1syxeyrqg3yxeyd9j3mrutu3a5wuns7yctzu4g3` revealed 300ugnot
+
+[All auctions](:)
+
+
+-- withdrawals: alice 500 back (1000-500), bob 1000, carol 1000, seller 500
++ gnokey maketx call alice Withdraw -args 1
+OK!
+GAS WANTED: 20000000
+GAS USED:   5389035
+HEIGHT:     145
+EVENTS:     [{"from":"g13g70qu7yj4u6tax44mnkuxxkxfn9ll3cas3r00","to":"g1yk39yzd305gl6a0znd5u0cv8pmxrgtlfh37tml","coins":[{"denom":"ugnot","amount":500}]},{"bytes_delta":15,"fee_delta":{"denom":"ugnot","amount":1500},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    uuhWrP9YrEU+jeeZgs0VnGyGJL6lhb3Y3ISTDHNzdFk=
++ gnokey maketx call bob Withdraw -args 1
+OK!
+GAS WANTED: 20000000
+GAS USED:   5389442
+HEIGHT:     147
+EVENTS:     [{"from":"g13g70qu7yj4u6tax44mnkuxxkxfn9ll3cas3r00","to":"g12z8p7mh8zl3xeq4a0xm0v7gqtr6vgddkav36sk","coins":[{"denom":"ugnot","amount":1000}]},{"bytes_delta":10,"fee_delta":{"denom":"ugnot","amount":1000},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    FUfqyDE/DvDSf/ZRadnkYhnyS7kSNdl4bLU5a7xrJOE=
++ gnokey maketx call carol Withdraw -args 1
+OK!
+GAS WANTED: 20000000
+GAS USED:   5389628
+HEIGHT:     149
+EVENTS:     [{"from":"g13g70qu7yj4u6tax44mnkuxxkxfn9ll3cas3r00","to":"g1syxeyrqg3yxeyd9j3mrutu3a5wuns7yctzu4g3","coins":[{"denom":"ugnot","amount":1000}]},{"bytes_delta":10,"fee_delta":{"denom":"ugnot","amount":1000},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    NzBorn1FekdJcQtm96LstmvPBD2BtdmUfncvogU9S/M=
++ gnokey maketx call seller Withdraw -args 1
+OK!
+GAS WANTED: 20000000
+GAS USED:   5389657
+HEIGHT:     151
+EVENTS:     [{"from":"g13g70qu7yj4u6tax44mnkuxxkxfn9ll3cas3r00","to":"g1hqyu6nngn5fquqyjspevnh3aqzm9rgel8rez2q","coins":[{"denom":"ugnot","amount":500}]},{"bytes_delta":10,"fee_delta":{"denom":"ugnot","amount":1000},"pkg_path":"gno.land/r/beelzebub/blindbid"}]
+TX HASH:    rK7Ab7G4UF6GJyAlCCBhpOZXz7BpFdVRGCsl2qpWiXo=
+
+== demo done: winner paid the second price, all credits withdrawn ==

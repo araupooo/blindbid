@@ -1,0 +1,46 @@
+$ gno test . -v   # in realm/, gnolang/gno toolchain built from source, Go 1.25.5
+$ sha256sum realm/blindbid.gno realm/blindbid_test.gno realm/gnomod.toml
+caf7023dd835c377846738159eb89041839fc48a20e4a5167bf5b359cf573ead  realm/blindbid.gno
+3e40da3957662a7a38adb35cbecae462df0664c4bf22042f0b5a877a7ca563d7  realm/blindbid_test.gno
+982594c6f2ce90ad9f3c217fa9aed58196bb1e9f523c9def0bda7320a26ae390  realm/gnomod.toml
+
+=== RUN   TestVickreyHappyPath
+--- PASS: TestVickreyHappyPath (0.01s)
+--- GAS:  11255527
+=== RUN   TestSingleBidderPaysReserve
+--- PASS: TestSingleBidderPaysReserve (0.00s)
+--- GAS:  5297171
+=== RUN   TestReserveNotMetAllRefunded
+--- PASS: TestReserveNotMetAllRefunded (0.00s)
+--- GAS:  7824919
+=== RUN   TestTieEarliestRevealWinsPaysTiedAmount
+--- PASS: TestTieEarliestRevealWinsPaysTiedAmount (0.00s)
+--- GAS:  7930404
+=== RUN   TestUnrevealedDepositForfeitedToSeller
+--- PASS: TestUnrevealedDepositForfeitedToSeller (0.00s)
+--- GAS:  7563632
+=== RUN   TestRevealAboveCapInvalidAndForfeits
+--- PASS: TestRevealAboveCapInvalidAndForfeits (0.00s)
+--- GAS:  5192082
+=== RUN   TestCommitGuards
+--- PASS: TestCommitGuards (0.01s)
+--- GAS:  8666138
+=== RUN   TestRevealGuards
+--- PASS: TestRevealGuards (0.00s)
+--- GAS:  7621038
+=== RUN   TestSettleGuards
+--- PASS: TestSettleGuards (0.00s)
+--- GAS:  5032948
+=== RUN   TestCancelRules
+--- PASS: TestCancelRules (0.00s)
+--- GAS:  5290486
+=== RUN   TestCreateValidation
+--- PASS: TestCreateValidation (0.00s)
+--- GAS:  2543436
+=== RUN   TestCommitmentBinding
+--- PASS: TestCommitmentBinding (0.00s)
+--- GAS:  684944
+=== RUN   TestRender
+--- PASS: TestRender (0.01s)
+--- GAS:  15004788
+ok      . 	2.43s
